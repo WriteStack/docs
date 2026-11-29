@@ -1,9 +1,9 @@
 ---
 title: Cross-posting with Buffer
-description: How to cross-post Substack Notes from WriteStack to X, LinkedIn, Instagram, Threads, Facebook, Bluesky and more through Buffer, with channels per Note or per schedule time, per-channel text and images, limits, when cross-posts are sent, and that an Instagram MP4 is published as a Reel shared to the feed.
+description: How to cross-post Substack Notes from WriteStack to X, LinkedIn, Instagram, Threads, Facebook, Bluesky and more through Buffer, with channels per Note or per schedule time, per-channel text and images, limits, when cross-posts are sent, posting to the other platforms without Substack, what happens when Substack can't be scheduled, and that an Instagram MP4 is published as a Reel shared to the feed.
 ---
 
-WriteStack can send each Note to your social channels (X, LinkedIn, Instagram, Threads, Facebook, Bluesky and others) through your Buffer account. You pick the channels per Note or per time in your schedule, and WriteStack sends the cross-posts a few minutes after the Note goes live on Substack.
+WriteStack can send each Note to your social channels (X, LinkedIn, Instagram, Threads, Facebook, Bluesky and others) through your Buffer account. You pick the channels per Note or per time in your schedule, and WriteStack sends the cross-posts at the Note's scheduled time. The other platforms don't wait for Substack: a problem on the Substack side doesn't stop them.
 
 ## Before you start
 
@@ -26,9 +26,20 @@ Only active channels appear when you write a Note. WriteStack refreshes your Buf
 ## Choose channels for a Note
 
 1. Open a Note in the note editor.
-2. Under **Also post to (optional)**, click each channel you want. Selected channels are highlighted.
+2. Under **Post to**, click each channel you want. Selected channels are highlighted. Substack is the first one in the row and is ticked to begin with.
 3. Click **Preview** to see the clean text and media each channel will get.
 4. Schedule the Note as usual.
+
+If no channel is active yet, the row is titled **Also post to (optional)** and Substack isn't shown in it.
+
+## Post to the other platforms only
+
+Untick **Substack** in the **Post to** row and the Note goes only to the channels you ticked. It is never posted on Substack.
+
+- At least one platform has to stay ticked.
+- **Post now** and scheduling both work, and neither needs the browser extension.
+- In the queue, the Note shows **Channels only**.
+- You can't untick Substack on a Note that is already scheduled (unschedule it first), on an evergreen Note, or on a published Note.
 
 A Note can go to at most 20 channels. On a Note that is already scheduled, adding or removing a channel updates its cross-posts right away.
 
@@ -53,9 +64,22 @@ This section only shows once Buffer is connected and at least one channel is act
 
 ## When cross-posts are sent
 
-- A few minutes after the Note's scheduled time, WriteStack checks that the Note is live on Substack, then sends it to each channel through Buffer. Buffer posts it right away, not into your Buffer queue.
-- If the Note isn't found on Substack, nothing is cross-posted. Make sure the Note actually published; see [Sync](/docs/using/concepts/sync).
+- At the Note's scheduled time, WriteStack sends it to each channel through Buffer. Buffer posts it right away, not into your Buffer queue.
+- The cross-posts don't depend on Substack. They go out at that time whether or not the Note has published on Substack yet.
 - If a channel fails, you get an email, "Your note didn't reach some Buffer channels", with the reason for each one.
+
+## If Substack can't be scheduled
+
+Scheduling on Substack needs the browser extension and a logged-in Substack session. When that step fails (no extension, logged out, or Substack refuses the Note), a Note with other platforms is still scheduled for them:
+
+- You see "Scheduled for your other platforms. Not on Substack yet", with the reason.
+- In the queue, the Note shows **Not on Substack yet**.
+- Click **Sync** on a computer with the extension to put it on Substack too. See [Sync](/docs/using/concepts/sync).
+- If you never sync it, it still posts to the other platforms at its time and ends up as a **Channels only** Note.
+
+A Note with no other platform is not scheduled in that case, and the message says why.
+
+The same goes for **Post now**: if Substack doesn't take the Note, it is posted to the other platforms, and the summary says Substack did not take it and why. On a phone you can schedule a Note's other platforms; Substack still needs a computer.
 
 ## Platform limits
 
