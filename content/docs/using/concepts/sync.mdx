@@ -3,7 +3,7 @@ title: Sync
 description: How a scheduled Note gets from WriteStack to Substack, when you need to click the yellow Sync button, the common reasons a Note didn't post, and how to fetch your latest posts and Notes from Substack with Fetch Data.
 ---
 
-Sync is the step where the WriteStack browser extension schedules your Note on Substack. Until a Note is synced, it exists only in your WriteStack queue and will not post. Once it is synced, Substack holds the scheduled Note and publishes it at its time.
+Sync is the step where the WriteStack browser extension schedules your Note on Substack. Until a Note is synced, it is not on Substack and will not post there. Its other platforms don't wait for the sync: if the Note has cross-post channels, they post at its time either way (see [Cross-posting](/docs/using/cross-posting)). Once it is synced, Substack holds the scheduled Note and publishes it at its time.
 
 ## Why it's needed
 
@@ -15,8 +15,8 @@ WriteStack schedules Notes from your own browser, through the extension, using t
 | --- | --- |
 | WriteStack on your computer, with the extension installed and Substack logged in | Yes, right away when you click **Add to Queue** or schedule it |
 | The Coach in WriteStack on your computer | Yes, right away |
-| An AI assistant connected through MCP (Claude, ChatGPT, Notion) | No. You sync it. |
-| WriteStack on your phone | No. You sync it from a computer. |
+| An AI assistant connected through MCP (Claude, ChatGPT, Notion) | No. You sync it. Its cross-post channels post at its time even if you don't. |
+| WriteStack on your phone | No. You sync it from a computer. A Note with cross-post channels can be scheduled for them from the phone. |
 | A ghostwriter working on your account | No. You sync it from your own computer. |
 
 Editing a scheduled Note also needs a sync. The note editor shows "Not synced (click Sync to Substack or close the editor to sync)" until you click **Sync to Substack** or close the editor.

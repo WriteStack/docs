@@ -446,7 +446,7 @@
                 "autoRestackAfterHours": {
                   "anyOf": [
                     {
-                      "maximum": 168,
+                      "maximum": 2160,
                       "minimum": 1,
                       "type": "integer"
                     },
@@ -454,7 +454,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "Optional auto-restack delay in hours (1–168). If set, after the note is published WriteStack will automatically restack (re-post) it the given number of hours later to boost visibility. Leave this field out unless the user asks for a specific auto-restack choice: when creating a note, leaving it out applies the user's default auto-restack setting, and when scheduling or updating, leaving it out keeps the note's current value. Pass null ONLY when the user explicitly asks to turn auto-restack off. Requires the WriteStack browser extension v1.4.78 or higher to actually fire."
+                  "description": "Optional auto-restack delay in hours (1–2160). If set, after the note is published WriteStack will automatically restack (re-post) it the given number of hours later to boost visibility. Leave this field out unless the user asks for a specific auto-restack choice: when creating a note, leaving it out applies the user's default auto-restack setting, and when scheduling or updating, leaving it out keeps the note's current value. Pass null ONLY when the user explicitly asks to turn auto-restack off. Requires the WriteStack browser extension v1.4.78 or higher to actually fire."
                 },
                 "bufferChannelIds": {
                   "description": "Optional array of Buffer channel IDs to cross-post this new note to once it publishes on Substack. Call list_buffer_channels first to get the valid IDs — only IDs returned by that tool are accepted. Maximum 20 channels per note — requests with more are rejected. Channel IDs from bufferChannelPosts are merged in automatically. Omit or pass an empty array to skip Buffer cross-posting unless you also pass bufferChannelPosts. Requires a connected Buffer account. Platform limits still apply: Instagram requires an image or video, and Instagram feed images must be between 4:5 and 1.91:1 aspect ratio for automatic posting (otherwise Buffer falls back to Notify Me). See https://support.buffer.com/article/622-instagrams-accepted-aspect-ratio-ranges",
@@ -686,7 +686,7 @@
         "readOnlyHint": false,
         "title": "Create Note"
       },
-      "description": "Create a new note draft or ready note. The content body must be in Markdown format. When generating new note content (not when the user already provided the full body), call get_writing_style first unless they pasted complete style instructions. If the content includes a link (https:// URL or bare domain like example.com), ask the user if they'd like a link preview before calling this tool; pass includePreviews: true only if they confirm. Prefer full https:// URLs in the content. To attach images, pass imageUrl as an array of remote image URLs (max 5) — WriteStack fetches and stores them like CSV import. You can also enable auto-restack by passing autoRestackAfterHours (1–168 hours) — the note will automatically be restacked that many hours after it's published. To cross-post to Buffer, call list_buffer_channels first and pass bufferChannelIds and/or bufferChannelPosts (per-channel text and images). Tags you assign also decide which reserved queue times this note can take later (OR match; untagged notes only use open or untagged-only times). Very important: New line MUST be with double newlines (\\n\\n).",
+      "description": "Create a new note draft or ready note. The content body must be in Markdown format. When generating new note content (not when the user already provided the full body), call get_writing_style first unless they pasted complete style instructions. If the content includes a link (https:// URL or bare domain like example.com), ask the user if they'd like a link preview before calling this tool; pass includePreviews: true only if they confirm. Prefer full https:// URLs in the content. To attach images, pass imageUrl as an array of remote image URLs (max 5) — WriteStack fetches and stores them like CSV import. You can also enable auto-restack by passing autoRestackAfterHours (1–2160 hours) — the note will automatically be restacked that many hours after it's published. To cross-post to Buffer, call list_buffer_channels first and pass bufferChannelIds and/or bufferChannelPosts (per-channel text and images). Tags you assign also decide which reserved queue times this note can take later (OR match; untagged notes only use open or untagged-only times). Very important: New line MUST be with double newlines (\\n\\n).",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -694,7 +694,7 @@
           "autoRestackAfterHours": {
             "anyOf": [
               {
-                "maximum": 168,
+                "maximum": 2160,
                 "minimum": 1,
                 "type": "integer"
               },
@@ -702,7 +702,7 @@
                 "type": "null"
               }
             ],
-            "description": "Optional auto-restack delay in hours (1–168). If set, after the note is published WriteStack will automatically restack (re-post) it the given number of hours later to boost visibility. Leave this field out unless the user asks for a specific auto-restack choice: when creating a note, leaving it out applies the user's default auto-restack setting, and when scheduling or updating, leaving it out keeps the note's current value. Pass null ONLY when the user explicitly asks to turn auto-restack off. Requires the WriteStack browser extension v1.4.78 or higher to actually fire."
+            "description": "Optional auto-restack delay in hours (1–2160). If set, after the note is published WriteStack will automatically restack (re-post) it the given number of hours later to boost visibility. Leave this field out unless the user asks for a specific auto-restack choice: when creating a note, leaving it out applies the user's default auto-restack setting, and when scheduling or updating, leaving it out keeps the note's current value. Pass null ONLY when the user explicitly asks to turn auto-restack off. Requires the WriteStack browser extension v1.4.78 or higher to actually fire."
           },
           "bufferChannelIds": {
             "description": "Optional array of Buffer channel IDs to cross-post this new note to once it publishes on Substack. Call list_buffer_channels first to get the valid IDs — only IDs returned by that tool are accepted. Maximum 20 channels per note — requests with more are rejected. Channel IDs from bufferChannelPosts are merged in automatically. Omit or pass an empty array to skip Buffer cross-posting unless you also pass bufferChannelPosts. Requires a connected Buffer account. Platform limits still apply: Instagram requires an image or video, and Instagram feed images must be between 4:5 and 1.91:1 aspect ratio for automatic posting (otherwise Buffer falls back to Notify Me). See https://support.buffer.com/article/622-instagrams-accepted-aspect-ratio-ranges",
@@ -1123,7 +1123,8 @@
             "type": "string"
           },
           "quality": {
-            "description": "low for quick drafts, simple graphics, and variations to choose from. medium for a final image, fine detail, or text inside the image.",
+            "default": "medium",
+            "description": "low for quick drafts, simple graphics, and variations to choose from. medium for a final image, fine detail, or text inside the image. medium when left out.",
             "enum": [
               "low",
               "medium"
@@ -1141,8 +1142,7 @@
           }
         },
         "required": [
-          "prompt",
-          "quality"
+          "prompt"
         ],
         "type": "object"
       },
@@ -2507,7 +2507,7 @@
         "readOnlyHint": true,
         "title": "Get Writing Style"
       },
-      "description": "Return the user's saved note style, topics, and onboarding context from WriteStack (user metadata and linked publication analysis). Before drafting or generating new note bodies (e.g. for create_note or create_many_notes), call this tool first and align the output with these fields together with your other knowledge of the user.",
+      "description": "Return the user's saved note style, topics, and onboarding context from WriteStack (user metadata and linked publication analysis). Before drafting or generating new note bodies (e.g. for create_note or create_many_notes), call this tool first and align the output with these fields together with your other knowledge of the user. publication.personalPrompt is the Personal Prompt the user wrote in WriteStack settings: follow it, and when it lists links, read the pages the task needs.",
       "inputSchema": {
         "properties": {},
         "type": "object"
@@ -2525,6 +2525,9 @@
                   "generatedDescription": {
                     "$ref": "#/properties/userMetadata/properties/notesDescription"
                   },
+                  "personalPrompt": {
+                    "$ref": "#/properties/userMetadata/properties/notesDescription"
+                  },
                   "topics": {
                     "$ref": "#/properties/userMetadata/properties/notesDescription"
                   },
@@ -2535,7 +2538,8 @@
                 "required": [
                   "generatedDescription",
                   "writingStyle",
-                  "topics"
+                  "topics",
+                  "personalPrompt"
                 ],
                 "type": "object"
               },
@@ -3447,7 +3451,7 @@
         "readOnlyHint": false,
         "title": "Schedule Notes"
       },
-      "description": "Schedule notes to the user's next available posting slots based on their recurring schedule template. Each note is routed by its own tags: first open or matching reserved lane. Untagged notes only use open or untagged-only slots. You can also set or update each note's autoRestackAfterHours at the same time (1–168 hours; null clears it). To also cross-post the notes to Buffer channels when they publish, pass bufferChannelIds (call list_buffer_channels first to get valid IDs) — the same channels are applied to every note in the batch, except a slot with its own Buffer channels replaces those for the note that lands there. Queue routing: each weekly time can reserve tags, accept only untagged notes, or stay open for any note, and may also set default Buffer channels. A time with tags is a reserved lane — it stays empty until a note shares ANY of those tags (OR). A time marked untaggedNotesOnly (and with no tags) accepts only notes with no tags; tagged notes never take those times, including Add to Queue leftovers. Untagged notes never take reserved lanes. When filling the next template times (schedule_notes), a tagged note takes the first open (any-note) time or matching reserved lane, whichever comes first. An untagged note takes the first open or untagged-only time. If a time has Buffer channels, those replace the note's channels when the note lands there (apply-on-schedule only). Substack still always posts. Call get_schedule to see each slot's tags, untaggedNotesOnly, and bufferChannels. You MAY create notes without asking. CRITICAL: Scheduling in WriteStack does NOT push notes to Substack. After scheduling, the user must open WriteStack and click the yellow Sync/Warning button so the Chrome extension syncs them — you cannot do this for them. BEFORE calling this tool, you MUST ask the user to confirm they understand they need to sync manually afterward, then pass userConfirmedManualSync: true. Never set that flag unless they explicitly confirmed in this conversation. IMPORTANT: Call get_schedule_capacity first. NEVER, under any circumstances, schedule more than the reported `remaining` (unless unlimited=true). If the user asks to schedule more than `remaining`, schedule only the first `remaining` notes, leave the rest as ready/drafts, and tell the user how many were scheduled and why the rest were not. Scheduling sets the notes' status to scheduled and assigns posting times; this integration cannot unschedule them, so the user would have to undo it in WriteStack.",
+      "description": "Schedule notes to the user's next available posting slots based on their recurring schedule template. Each note is routed by its own tags: first open or matching reserved lane. Untagged notes only use open or untagged-only slots. You can also set or update each note's autoRestackAfterHours at the same time (1–2160 hours; null clears it). To also cross-post the notes to Buffer channels when they publish, pass bufferChannelIds (call list_buffer_channels first to get valid IDs) — the same channels are applied to every note in the batch, except a slot with its own Buffer channels replaces those for the note that lands there. Queue routing: each weekly time can reserve tags, accept only untagged notes, or stay open for any note, and may also set default Buffer channels. A time with tags is a reserved lane — it stays empty until a note shares ANY of those tags (OR). A time marked untaggedNotesOnly (and with no tags) accepts only notes with no tags; tagged notes never take those times, including Add to Queue leftovers. Untagged notes never take reserved lanes. When filling the next template times (schedule_notes), a tagged note takes the first open (any-note) time or matching reserved lane, whichever comes first. An untagged note takes the first open or untagged-only time. If a time has Buffer channels, those replace the note's channels when the note lands there (apply-on-schedule only). Substack still always posts. Call get_schedule to see each slot's tags, untaggedNotesOnly, and bufferChannels. You MAY create notes without asking. CRITICAL: Scheduling in WriteStack does NOT push notes to Substack. After scheduling, the user must open WriteStack and click the yellow Sync/Warning button so the Chrome extension syncs them — you cannot do this for them. BEFORE calling this tool, you MUST ask the user to confirm they understand they need to sync manually afterward, then pass userConfirmedManualSync: true. Never set that flag unless they explicitly confirmed in this conversation. The Sync is only for Substack: a note's cross-post channels post at its time even if the user never syncs, so tell them that too when the notes have channels. Exception: with skipSubstack: true (only when the user asked to post to other platforms and not Substack) the notes go only to their cross-post channels, the server posts them, and no Sync is needed. IMPORTANT: Call get_schedule_capacity first. NEVER, under any circumstances, schedule more than the reported `remaining` (unless unlimited=true). If the user asks to schedule more than `remaining`, schedule only the first `remaining` notes, leave the rest as ready/drafts, and tell the user how many were scheduled and why the rest were not. Scheduling sets the notes' status to scheduled and assigns posting times; this integration cannot unschedule them, so the user would have to undo it in WriteStack.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -3455,7 +3459,7 @@
           "autoRestackAfterHours": {
             "anyOf": [
               {
-                "maximum": 168,
+                "maximum": 2160,
                 "minimum": 1,
                 "type": "integer"
               },
@@ -3463,10 +3467,10 @@
                 "type": "null"
               }
             ],
-            "description": "Optional auto-restack delay in hours (1–168). If set, after the note is published WriteStack will automatically restack (re-post) it the given number of hours later to boost visibility. Leave this field out unless the user asks for a specific auto-restack choice: when creating a note, leaving it out applies the user's default auto-restack setting, and when scheduling or updating, leaving it out keeps the note's current value. Pass null ONLY when the user explicitly asks to turn auto-restack off. Requires the WriteStack browser extension v1.4.78 or higher to actually fire. When provided here, the same value is applied to every note in this batch. To set different values per note, call update_note for each one after scheduling."
+            "description": "Optional auto-restack delay in hours (1–2160). If set, after the note is published WriteStack will automatically restack (re-post) it the given number of hours later to boost visibility. Leave this field out unless the user asks for a specific auto-restack choice: when creating a note, leaving it out applies the user's default auto-restack setting, and when scheduling or updating, leaving it out keeps the note's current value. Pass null ONLY when the user explicitly asks to turn auto-restack off. Requires the WriteStack browser extension v1.4.78 or higher to actually fire. When provided here, the same value is applied to every note in this batch. To set different values per note, call update_note for each one after scheduling."
           },
           "bufferChannelIds": {
-            "description": "Optional array of Buffer channel IDs to cross-post this note to once it publishes on Substack. Call list_buffer_channels first to get the valid IDs — only IDs returned by that tool are accepted. Maximum 20 channels per note — requests with more are rejected. When set, WriteStack will also post the note to these Buffer channels (e.g. LinkedIn, X/Twitter, Threads) shortly after it goes live. Pass an empty array or omit to leave cross-posting unchanged; pass the channels you want to keep, since this replaces any previously set channels. Requires a connected Buffer account. Platform limits still apply: Instagram requires an image or video, and Instagram feed images must be between 4:5 and 1.91:1 aspect ratio for automatic posting (otherwise Buffer falls back to Notify Me). See https://support.buffer.com/article/622-instagrams-accepted-aspect-ratio-ranges When provided here, the same channels are applied to every note in this batch, unless the slot the note lands on has its own Buffer channels — those replace the batch value for that note.",
+            "description": "Optional array of Buffer channel IDs to cross-post this note to at its scheduled time. Call list_buffer_channels first to get the valid IDs — only IDs returned by that tool are accepted. Maximum 20 channels per note — requests with more are rejected. When set, WriteStack will also post the note to these Buffer channels (e.g. LinkedIn, X/Twitter, Threads) at the note's time. These channels post on their own: they do not wait for the note to be synced to or published on Substack. Pass an empty array or omit to leave cross-posting unchanged; pass the channels you want to keep, since this replaces any previously set channels. Requires a connected Buffer account. Platform limits still apply: Instagram requires an image or video, and Instagram feed images must be between 4:5 and 1.91:1 aspect ratio for automatic posting (otherwise Buffer falls back to Notify Me). See https://support.buffer.com/article/622-instagrams-accepted-aspect-ratio-ranges When provided here, the same channels are applied to every note in this batch, unless the slot the note lands on has its own Buffer channels — those replace the batch value for that note.",
             "items": {
               "type": "string"
             },
@@ -3478,6 +3482,10 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "skipSubstack": {
+            "description": "Set true only when the user asked for these notes to go to their other platforms and NOT to Substack. Every note in this call then posts only to its cross-post channels (bufferChannelIds here, else the slot's channels, else the note's own) at its time, and never to Substack. A note with no channels is rejected. No extension or Sync is needed, so userConfirmedManualSync is not checked. Needs cross-posting on the user's plan; the tool says so when it isn't. Omit for normal scheduling.",
+            "type": "boolean"
           },
           "userConfirmedManualSync": {
             "description": "Must be true. Only set this after the user has explicitly confirmed they understand they must manually sync these notes in WriteStack (yellow Sync/Warning button) after scheduling, because this MCP cannot push them to Substack. Do not assume confirmation.",
@@ -3556,6 +3564,9 @@
           "scheduledCount": {
             "type": "number"
           },
+          "skipSubstack": {
+            "type": "boolean"
+          },
           "warnings": {
             "items": {
               "type": "string"
@@ -3579,7 +3590,7 @@
         "readOnlyHint": false,
         "title": "Schedule Notes With Custom Dates"
       },
-      "description": "Schedule notes at user-provided custom dates/times (one date per note). ONLY use this tool if: (1) the user explicitly requests specific dates/times for their notes, OR (2) the user has no recurring schedule template set up (schedule_notes returned an error about a missing template). In all other cases, prefer schedule_notes with the recurring template instead — that tool honors reserved tag lanes. Custom dates skip lane preference because you pick the time; if the chosen time matches a slot that has Buffer channels, those still replace the note's channels. All dates must be in the future. Pass dates as ISO 8601 strings (e.g. 2026-05-01T14:30:00Z). You can also set or update each note's autoRestackAfterHours at the same time (1–168 hours; null clears it), and cross-post each note to Buffer channels by passing per-note bufferChannelIds (call list_buffer_channels first to get valid IDs). You MAY create notes without asking. CRITICAL: Scheduling in WriteStack does NOT push notes to Substack. After scheduling, the user must open WriteStack and click the yellow Sync/Warning button so the Chrome extension syncs them — you cannot do this for them. BEFORE calling this tool, you MUST ask the user to confirm they understand they need to sync manually afterward, then pass userConfirmedManualSync: true. Never set that flag unless they explicitly confirmed in this conversation. IMPORTANT: Call get_schedule_capacity first. NEVER, under any circumstances, schedule more than the reported `remaining` (unless unlimited=true). If the user asks to schedule more than `remaining`, schedule only the first `remaining` notes, leave the rest as ready/drafts, and tell the user how many were scheduled and why the rest were not. Scheduling sets the notes' status to scheduled and assigns posting times; this integration cannot unschedule them, so the user would have to undo it in WriteStack.",
+      "description": "Schedule notes at user-provided custom dates/times (one date per note). ONLY use this tool if: (1) the user explicitly requests specific dates/times for their notes, OR (2) the user has no recurring schedule template set up (schedule_notes returned an error about a missing template). In all other cases, prefer schedule_notes with the recurring template instead — that tool honors reserved tag lanes. Custom dates skip lane preference because you pick the time; if the chosen time matches a slot that has Buffer channels, those still replace the note's channels. All dates must be in the future. Pass dates as ISO 8601 strings (e.g. 2026-05-01T14:30:00Z). You can also set or update each note's autoRestackAfterHours at the same time (1–2160 hours; null clears it), and cross-post each note to Buffer channels by passing per-note bufferChannelIds (call list_buffer_channels first to get valid IDs). You MAY create notes without asking. CRITICAL: Scheduling in WriteStack does NOT push notes to Substack. After scheduling, the user must open WriteStack and click the yellow Sync/Warning button so the Chrome extension syncs them — you cannot do this for them. BEFORE calling this tool, you MUST ask the user to confirm they understand they need to sync manually afterward, then pass userConfirmedManualSync: true. Never set that flag unless they explicitly confirmed in this conversation. The Sync is only for Substack: a note's cross-post channels post at its time even if the user never syncs, so tell them that too when the notes have channels. Exception: with skipSubstack: true (only when the user asked to post to other platforms and not Substack) the notes go only to their cross-post channels, the server posts them, and no Sync is needed. IMPORTANT: Call get_schedule_capacity first. NEVER, under any circumstances, schedule more than the reported `remaining` (unless unlimited=true). If the user asks to schedule more than `remaining`, schedule only the first `remaining` notes, leave the rest as ready/drafts, and tell the user how many were scheduled and why the rest were not. Scheduling sets the notes' status to scheduled and assigns posting times; this integration cannot unschedule them, so the user would have to undo it in WriteStack.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -3592,7 +3603,7 @@
                 "autoRestackAfterHours": {
                   "anyOf": [
                     {
-                      "maximum": 168,
+                      "maximum": 2160,
                       "minimum": 1,
                       "type": "integer"
                     },
@@ -3600,10 +3611,10 @@
                       "type": "null"
                     }
                   ],
-                  "description": "Optional auto-restack delay in hours (1–168). If set, after the note is published WriteStack will automatically restack (re-post) it the given number of hours later to boost visibility. Leave this field out unless the user asks for a specific auto-restack choice: when creating a note, leaving it out applies the user's default auto-restack setting, and when scheduling or updating, leaving it out keeps the note's current value. Pass null ONLY when the user explicitly asks to turn auto-restack off. Requires the WriteStack browser extension v1.4.78 or higher to actually fire."
+                  "description": "Optional auto-restack delay in hours (1–2160). If set, after the note is published WriteStack will automatically restack (re-post) it the given number of hours later to boost visibility. Leave this field out unless the user asks for a specific auto-restack choice: when creating a note, leaving it out applies the user's default auto-restack setting, and when scheduling or updating, leaving it out keeps the note's current value. Pass null ONLY when the user explicitly asks to turn auto-restack off. Requires the WriteStack browser extension v1.4.78 or higher to actually fire."
                 },
                 "bufferChannelIds": {
-                  "description": "Optional array of Buffer channel IDs to cross-post this note to once it publishes on Substack. Call list_buffer_channels first to get the valid IDs — only IDs returned by that tool are accepted. Maximum 20 channels per note — requests with more are rejected. When set, WriteStack will also post the note to these Buffer channels (e.g. LinkedIn, X/Twitter, Threads) shortly after it goes live. Pass an empty array or omit to leave cross-posting unchanged; pass the channels you want to keep, since this replaces any previously set channels. Requires a connected Buffer account. Platform limits still apply: Instagram requires an image or video, and Instagram feed images must be between 4:5 and 1.91:1 aspect ratio for automatic posting (otherwise Buffer falls back to Notify Me). See https://support.buffer.com/article/622-instagrams-accepted-aspect-ratio-ranges",
+                  "description": "Optional array of Buffer channel IDs to cross-post this note to at its scheduled time. Call list_buffer_channels first to get the valid IDs — only IDs returned by that tool are accepted. Maximum 20 channels per note — requests with more are rejected. When set, WriteStack will also post the note to these Buffer channels (e.g. LinkedIn, X/Twitter, Threads) at the note's time. These channels post on their own: they do not wait for the note to be synced to or published on Substack. Pass an empty array or omit to leave cross-posting unchanged; pass the channels you want to keep, since this replaces any previously set channels. Requires a connected Buffer account. Platform limits still apply: Instagram requires an image or video, and Instagram feed images must be between 4:5 and 1.91:1 aspect ratio for automatic posting (otherwise Buffer falls back to Notify Me). See https://support.buffer.com/article/622-instagrams-accepted-aspect-ratio-ranges",
                   "items": {
                     "type": "string"
                   },
@@ -3627,6 +3638,10 @@
             "maxItems": 50,
             "minItems": 1,
             "type": "array"
+          },
+          "skipSubstack": {
+            "description": "Set true only when the user asked for these notes to go to their other platforms and NOT to Substack. Every note in this call then posts only to its cross-post channels (bufferChannelIds here, else the slot's channels, else the note's own) at its time, and never to Substack. A note with no channels is rejected. No extension or Sync is needed, so userConfirmedManualSync is not checked. Needs cross-posting on the user's plan; the tool says so when it isn't. Omit for normal scheduling.",
+            "type": "boolean"
           },
           "userConfirmedManualSync": {
             "description": "Must be true. Only set this after the user has explicitly confirmed they understand they must manually sync these notes in WriteStack (yellow Sync/Warning button) after scheduling, because this MCP cannot push them to Substack. Do not assume confirmation.",
@@ -3698,6 +3713,9 @@
           },
           "scheduledCount": {
             "type": "number"
+          },
+          "skipSubstack": {
+            "type": "boolean"
           },
           "warnings": {
             "items": {
@@ -3979,7 +3997,7 @@
           "autoRestackAfterHours": {
             "anyOf": [
               {
-                "maximum": 168,
+                "maximum": 2160,
                 "minimum": 1,
                 "type": "integer"
               },
@@ -3987,10 +4005,10 @@
                 "type": "null"
               }
             ],
-            "description": "Optional auto-restack delay in hours (1–168). If set, after the note is published WriteStack will automatically restack (re-post) it the given number of hours later to boost visibility. Leave this field out unless the user asks for a specific auto-restack choice: when creating a note, leaving it out applies the user's default auto-restack setting, and when scheduling or updating, leaving it out keeps the note's current value. Pass null ONLY when the user explicitly asks to turn auto-restack off. Requires the WriteStack browser extension v1.4.78 or higher to actually fire."
+            "description": "Optional auto-restack delay in hours (1–2160). If set, after the note is published WriteStack will automatically restack (re-post) it the given number of hours later to boost visibility. Leave this field out unless the user asks for a specific auto-restack choice: when creating a note, leaving it out applies the user's default auto-restack setting, and when scheduling or updating, leaving it out keeps the note's current value. Pass null ONLY when the user explicitly asks to turn auto-restack off. Requires the WriteStack browser extension v1.4.78 or higher to actually fire."
           },
           "bufferChannelIds": {
-            "description": "Optional array of Buffer channel IDs to cross-post this note to once it publishes on Substack. Call list_buffer_channels first to get the valid IDs — only IDs returned by that tool are accepted. Maximum 20 channels per note — requests with more are rejected. Omit to leave cross-posting unchanged; pass an empty array to clear/disable Buffer cross-posting; pass the channel IDs you want (this replaces any previously set channels). Channel IDs from bufferChannelPosts are merged in automatically. Requires a connected Buffer account. Platform limits still apply: Instagram requires an image or video, and Instagram feed images must be between 4:5 and 1.91:1 aspect ratio for automatic posting (otherwise Buffer falls back to Notify Me). See https://support.buffer.com/article/622-instagrams-accepted-aspect-ratio-ranges",
+            "description": "Optional array of Buffer channel IDs to cross-post this note to at its scheduled time. Call list_buffer_channels first to get the valid IDs — only IDs returned by that tool are accepted. Maximum 20 channels per note — requests with more are rejected. Omit to leave cross-posting unchanged; pass an empty array to clear/disable Buffer cross-posting; pass the channel IDs you want (this replaces any previously set channels). Channel IDs from bufferChannelPosts are merged in automatically. Requires a connected Buffer account. Platform limits still apply: Instagram requires an image or video, and Instagram feed images must be between 4:5 and 1.91:1 aspect ratio for automatic posting (otherwise Buffer falls back to Notify Me). See https://support.buffer.com/article/622-instagrams-accepted-aspect-ratio-ranges",
             "items": {
               "type": "string"
             },

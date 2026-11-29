@@ -13,7 +13,7 @@ description: "Get Writing Style. Return the user's saved note style, topics, and
 
 The description the MCP server sends to the model, word for word. Its rules apply to every call.
 
-> Return the user's saved note style, topics, and onboarding context from WriteStack (user metadata and linked publication analysis). Before drafting or generating new note bodies (e.g. for create_note or create_many_notes), call this tool first and align the output with these fields together with your other knowledge of the user.
+> Return the user's saved note style, topics, and onboarding context from WriteStack (user metadata and linked publication analysis). Before drafting or generating new note bodies (e.g. for create_note or create_many_notes), call this tool first and align the output with these fields together with your other knowledge of the user. publication.personalPrompt is the Personal Prompt the user wrote in WriteStack settings: follow it, and when it lists links, read the pages the task needs.
 
 ## Arguments
 
@@ -43,6 +43,7 @@ The result has `structuredContent` that matches this schema. The same data is al
 | --- | --- | --- | --- |
 | `publication` | `object \| null` | Yes |  |
 | `publication.generatedDescription` | `any` | Yes |  |
+| `publication.personalPrompt` | `any` | Yes |  |
 | `publication.topics` | `any` | Yes |  |
 | `publication.writingStyle` | `any` | Yes |  |
 | `userMetadata` | `object` | Yes |  |

@@ -21,7 +21,7 @@ The description the MCP server sends to the model, word for word. Its rules appl
 | --- | --- | --- | --- |
 | `aspect` | `string` | No | square for notes and most social posts. portrait for phone-first posts. landscape for article headers and thumbnails. One of: `"square"`, `"portrait"`, `"landscape"`. Default `"square"`. |
 | `prompt` | `string` | Yes | What the image shows: subject, setting, style, colors, and any text that must appear in it, spelled exactly. Min length 3. Max length 4000. |
-| `quality` | `string` | Yes | low for quick drafts, simple graphics, and variations to choose from. medium for a final image, fine detail, or text inside the image. One of: `"low"`, `"medium"`. |
+| `quality` | `string` | No | low for quick drafts, simple graphics, and variations to choose from. medium for a final image, fine detail, or text inside the image. medium when left out. One of: `"low"`, `"medium"`. Default `"medium"`. |
 | `referenceImageUrls` | `string[]` | No | Images to edit or match, by url: the Attached image urls listed in the writer's messages, or urls generate_image returned. Pass every logo, product shot, or person the writer wants in the image; describing them in the prompt is not enough. Leave empty to start from text. Max items 4. Format `uri`. |
 
 ## Example call
@@ -36,8 +36,7 @@ The smallest valid request: required arguments only, with placeholder values.
   "params": {
     "name": "generate_image",
     "arguments": {
-      "prompt": "…",
-      "quality": "low"
+      "prompt": "…"
     }
   }
 }
