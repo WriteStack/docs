@@ -42,11 +42,13 @@ You need the [WriteStack browser extension](/docs/using/setup/browser-extension)
 - Only 1 video per Note. A second one gives "Only 1 video allowed per note".
 - While it uploads, the toolbar shows "Video is uploading...". Keep the editor open.
 - To pick a cover image, click **Cover** on the video. Choose a frame or upload an image in **Choose a cover**. This needs extension 1.5.21 or newer; with an older extension the **Cover** button doesn't show.
+- If Substack doesn't make a cover for the video, WriteStack uses the frame at 0:00. You can change it with **Cover**.
 
 ### Videos added by Claude or another AI agent
 
 An AI agent connected through [MCP](/docs/build) can add a video to a Note: from a link, or by uploading the file to WriteStack. The video is stored in WriteStack first. It goes to Substack from your browser when you schedule or sync the Note.
 
+- Until then, the Note shows the video's frame at 0:00.
 - While it uploads, a message shows the progress, then "Substack is processing your video…". Keep WriteStack open until it says "Video uploaded to Substack".
 - If the Note was already scheduled on Substack, it shows a warning icon in **My Notes → Scheduled notes**. Click the icon to send the video. See [Sync](/docs/using/concepts/sync).
 - **Cover** works once the video is on Substack.
