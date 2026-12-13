@@ -29,7 +29,7 @@ The description the MCP server sends to the model, word for word. Its rules appl
 | `notes[].bufferChannelPosts[].includePreviews` | `boolean` | No | If true, attach a rich link-preview card from the first URL in this channel's body. Max 1 preview per channel. |
 | `notes[].bufferChannelPosts[].reset` | `boolean` | No | If true, delete this channel's custom post so it falls back to the Substack note. The channel stays selected. |
 | `notes[].content` | `string` | Yes | The note body text |
-| `notes[].imageUrl` | `string[]` | No | Optional remote image URLs to attach to the note (same as CSV import image_url). WriteStack fetches each URL and stores the image. Max 5. Pass full https:// URLs. Invalid or unreachable URLs are skipped. Max items 5. |
+| `notes[].imageUrl` | `string[]` | No | Optional image or video URLs to attach to the note (same as CSV import image_url). WriteStack fetches each URL and stores the file; a video is recognised from the file itself. Max 5, and one video per note (videos up to 500 MB, images up to 25 MB). Pass full https:// URLs to the file itself, not to a page that shows it. For a file with no public URL (a local file, an attachment, a private Drive file), call create_note_media_upload first and pass the mediaUrl it returns. Links that cannot be used are listed in mediaNotAttached with the reason. A video goes to Substack when the writer schedules the note in WriteStack or clicks Sync there; other platforms post it straight from WriteStack. Max items 5. |
 | `notes[].includePreviews` | `boolean` | No | If the note's content contains a link (full https:// URL or bare domain like writestack.io), ask the user whether they want a rich link-preview card (image, title, description) attached before creating/updating the note - do not assume yes. If they confirm, pass includePreviews: true. Prefer writing links as full https:// URLs in the content so previews resolve reliably. Only one preview can be attached per note; if there are multiple links, the first link in the content is used. |
 | `notes[].status` | `string` | No | Note status One of: `"draft"`, `"ready"`. Default `"draft"`. |
 | `notes[].tags` | `string[]` | No | Category/tag names to assign. Tags also decide which reserved queue times this note can take: a note matches a reserved slot if it shares ANY of the slot's tags. Untagged notes only use open or untagged-only times. Call list_tags first to show available names. |
@@ -81,6 +81,10 @@ The result has `structuredContent` that matches this schema. The same data is al
 | `notes[].linkPreview.added` | `boolean` | Yes |  |
 | `notes[].linkPreview.reason` | `string` | No |  |
 | `notes[].linkPreview.url` | `string` | No |  |
+| `notes[].mediaNotAttached` | `object[]` | No |  |
+| `notes[].mediaNotAttached[].message` | `string` | Yes |  |
+| `notes[].mediaNotAttached[].reason` | `string` | Yes |  |
+| `notes[].mediaNotAttached[].url` | `string` | Yes |  |
 | `notes[].preview` | `string` | Yes |  |
 | `notes[].status` | `string` | Yes |  |
 | `requested` | `number` | Yes |  |

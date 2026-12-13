@@ -48,6 +48,7 @@ const CATEGORIES = [
       'create_note',
       'create_many_notes',
       'update_note',
+      'create_note_media_upload',
       'generate_image',
       'generate_gif',
     ],
@@ -101,6 +102,18 @@ const CATEGORIES = [
   {
     group: 'Boards (beta)',
     tools: ['list_boards', 'get_board', 'get_board_item', 'search_boards', 'add_to_board'],
+  },
+  {
+    group: 'Follows',
+    tools: [
+      'list_follows',
+      'follow_creators',
+      'unfollow_creators',
+      'list_follow_lists',
+      'create_follow_list',
+      'update_follow_list',
+      'delete_follow_list',
+    ],
   },
   { group: 'Other', tools: ['get_feature_suggestion_link'] },
 ];

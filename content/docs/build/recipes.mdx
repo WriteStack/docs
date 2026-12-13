@@ -72,6 +72,18 @@ Pushing runs through the writer's browser extension. With WriteStack open it usu
 
 Every part uploads to `www.writestack.io`, so this works from sandboxes that can't reach Amazon S3. Uploading alone does not add the image. If the upload didn't finish, `update_article` says the image was skipped. An error response from a `PUT` says what didn't match (file type, part size or order, or an expired link). Fix it, or ask for new upload links.
 
+## Add a video to a Note
+
+> Attach this 30 MB clip to my Note about welcome DMs.
+
+1. If the video has a public link, pass it in `imageUrl` to `create_note` or `update_note` (up to 500 MB, one video per Note). Skip to step 4.
+2. Otherwise, `create_note_media_upload` with the `noteId`, file name, exact `contentType` and exact `sizeBytes`
+3. Within 2 hours, run the returned `command`, or `PUT` each 4 MB part to `uploadUrl?part=<n>` in order, with the same `Content-Type`. The last part's response says the file is complete.
+4. `update_note` with `imageUrl: [mediaUrl]`. Read `mediaNotAttached` in the reply for anything that was skipped.
+5. Tell the writer to schedule the Note in WriteStack. If it is already scheduled, they click the warning icon on it in **My Notes → Scheduled notes**. That is when the video goes to Substack, from their browser.
+
+Every part uploads to `www.writestack.io`, so this works from sandboxes that can't reach Amazon S3.
+
 ## Cross-post a Note
 
 > Schedule this Note and also post it to my LinkedIn through Buffer.

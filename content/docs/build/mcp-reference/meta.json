@@ -10,6 +10,7 @@
     "create_note",
     "create_many_notes",
     "update_note",
+    "create_note_media_upload",
     "generate_image",
     "generate_gif",
     "---Schedule---",
@@ -54,6 +55,14 @@
     "get_board_item",
     "search_boards",
     "add_to_board",
+    "---Follows---",
+    "list_follows",
+    "follow_creators",
+    "unfollow_creators",
+    "list_follow_lists",
+    "create_follow_list",
+    "update_follow_list",
+    "delete_follow_list",
     "---Other---",
     "get_feature_suggestion_link"
   ]

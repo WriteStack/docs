@@ -13,13 +13,15 @@ description: "Get Article. Get one WriteStack article by ID, including markdown 
 
 The description the MCP server sends to the model, word for word. Its rules apply to every call.
 
-> Get one WriteStack article by ID, including markdown body, publicationId, contentVersion, and Substack draft/schedule status. The markdown may include headings, bold/italic/strike/code, lists, blockquotes, :::pullquote, :::callout, :::paywall, :::audience sections, :::collapsed sections, and :::substack-embed lines. Keep :::substack-embed lines exactly as they are when you update the article. ALWAYS call this immediately before update_article and pass the returned contentVersion as baseVersion — the user may have edited the article in WriteStack since you last saw it.
+> Get one WriteStack article by ID, including markdown body, publicationId, contentVersion, and Substack draft/schedule status. The markdown may include headings, bold/italic/strike/code, lists, blockquotes, :::pullquote, :::callout, :::paywall, :::audience sections, :::collapsed sections, and :::substack-embed lines. Keep :::substack-embed lines exactly as they are when you update the article. ALWAYS call this immediately before update_article and pass the returned contentVersion as baseVersion — the user may have edited the article in WriteStack since you last saw it. The body is the written text only. isRecording true means the article is a live, video or podcast; when hasRecordingTranscript is true, pass includeTranscript: true to also read what was said, one paragraph per speaker turn. Long transcripts come in parts: when transcriptNextOffset is not null, call again with transcriptOffset set to it. When isRecording is true and hasRecordingTranscript is false, the user has to open the article once in WriteStack so its transcript is copied.
 
 ## Arguments
 
 | Argument | Type | Required | Description |
 | --- | --- | --- | --- |
 | `articleId` | `string` | Yes | WriteStack article ID |
+| `includeTranscript` | `boolean` | No | Also return what was said in the article's live, video or podcast recording, when hasRecordingTranscript is true. Default `false`. |
+| `transcriptOffset` | `integer` | No | Read the next part of the transcript: pass transcriptNextOffset from the previous call. Min 0. |
 
 ## Example call
 
@@ -47,10 +49,12 @@ The result has `structuredContent` that matches this schema. The same data is al
 | --- | --- | --- | --- |
 | `bodyMarkdown` | `string \| null` | Yes |  |
 | `contentVersion` | `number` | No |  |
+| `hasRecordingTranscript` | `boolean` | No |  |
 | `id` | `string` | Yes |  |
 | `images` | `object[]` | No |  |
 | `images[].s3Url` | `string` | Yes |  |
 | `images[].substackUrl` | `string \| null` | Yes |  |
+| `isRecording` | `boolean` | No |  |
 | `plannedForDate` | `string \| null` | Yes |  |
 | `publicationId` | `number` | Yes |  |
 | `publishAt` | `string \| null` | No |  |
@@ -61,6 +65,10 @@ The result has `structuredContent` that matches this schema. The same data is al
 | `subtitle` | `string \| null` | Yes |  |
 | `title` | `string` | Yes |  |
 | `topic` | `string` | Yes |  |
+| `transcript` | `string` | No |  |
+| `transcriptNextOffset` | `number \| null` | No |  |
+| `transcriptOffset` | `number` | No |  |
+| `transcriptTotalChars` | `number` | No |  |
 
 ## Annotations
 

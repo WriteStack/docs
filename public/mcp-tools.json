@@ -431,6 +431,49 @@
         "destructiveHint": false,
         "openWorldHint": true,
         "readOnlyHint": false,
+        "title": "Create Follow List"
+      },
+      "description": "Make a new list on the user's WriteStack Follows page, optionally with writers on it. Writers added to a list are followed too, within the plan's follow limit. Follows are private to WriteStack: the user sees these writers' notes on their Follows page to reply to, and nothing changes on Substack (it does not follow or subscribe on Substack). Only call this when the user asks.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "creators": {
+            "description": "Optional. Up to 10 writers to put on the list (handle, profile link, publication link or numeric Substack user id). Writers the user doesn't follow yet are followed too.",
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          },
+          "description": {
+            "description": "Optional. What the list is for.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "name": {
+            "description": "The list's name.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "name": "create_follow_list",
+      "outputSchema": null
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
         "title": "Create Many Notes"
       },
       "description": "Create multiple notes at once. Each note's content body must be in Markdown format. Each note can have its own status, tags, auto-restack delay (autoRestackAfterHours), link-preview choice (includePreviews), optional imageUrl (remote image URLs, max 5 per note — fetched and stored like CSV import), Buffer channels (bufferChannelIds), and per-channel Buffer posts (bufferChannelPosts). If any content includes a link, ask the user if they'd like link previews before calling this tool; pass includePreviews: true only for notes where they confirm. You SHOULD ask the user which tags to apply before calling this — use list_tags first to show available tags if needed. Tags also control which reserved queue times the notes can take when later scheduled (OR match; untagged notes only use open or untagged-only times). When generating new note content, call get_writing_style first unless the user already pasted complete style instructions. Call list_buffer_channels first if setting Buffer channels or per-channel posts.",
@@ -507,7 +550,7 @@
                   "type": "string"
                 },
                 "imageUrl": {
-                  "description": "Optional remote image URLs to attach to the note (same as CSV import image_url). WriteStack fetches each URL and stores the image. Max 5. Pass full https:// URLs. Invalid or unreachable URLs are skipped.",
+                  "description": "Optional image or video URLs to attach to the note (same as CSV import image_url). WriteStack fetches each URL and stores the file; a video is recognised from the file itself. Max 5, and one video per note (videos up to 500 MB, images up to 25 MB). Pass full https:// URLs to the file itself, not to a page that shows it. For a file with no public URL (a local file, an attachment, a private Drive file), call create_note_media_upload first and pass the mediaUrl it returns. Links that cannot be used are listed in mediaNotAttached with the reason. A video goes to Substack when the writer schedules the note in WriteStack or clicks Sync there; other platforms post it straight from WriteStack.",
                   "items": {
                     "type": "string"
                   },
@@ -649,6 +692,29 @@
                   ],
                   "type": "object"
                 },
+                "mediaNotAttached": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "reason",
+                      "message"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
                 "preview": {
                   "type": "string"
                 },
@@ -686,7 +752,7 @@
         "readOnlyHint": false,
         "title": "Create Note"
       },
-      "description": "Create a new note draft or ready note. The content body must be in Markdown format. When generating new note content (not when the user already provided the full body), call get_writing_style first unless they pasted complete style instructions. If the content includes a link (https:// URL or bare domain like example.com), ask the user if they'd like a link preview before calling this tool; pass includePreviews: true only if they confirm. Prefer full https:// URLs in the content. To attach images, pass imageUrl as an array of remote image URLs (max 5) — WriteStack fetches and stores them like CSV import. You can also enable auto-restack by passing autoRestackAfterHours (1–2160 hours) — the note will automatically be restacked that many hours after it's published. To cross-post to Buffer, call list_buffer_channels first and pass bufferChannelIds and/or bufferChannelPosts (per-channel text and images). Tags you assign also decide which reserved queue times this note can take later (OR match; untagged notes only use open or untagged-only times). Very important: New line MUST be with double newlines (\\n\\n).",
+      "description": "Create a new note draft or ready note. The content body must be in Markdown format. When generating new note content (not when the user already provided the full body), call get_writing_style first unless they pasted complete style instructions. If the content includes a link (https:// URL or bare domain like example.com), ask the user if they'd like a link preview before calling this tool; pass includePreviews: true only if they confirm. Prefer full https:// URLs in the content. To attach images or a video, pass imageUrl as an array of URLs (max 5, one video) — WriteStack fetches and stores them like CSV import. For a file with no public URL, call create_note_media_upload first. You can also enable auto-restack by passing autoRestackAfterHours (1–2160 hours) — the note will automatically be restacked that many hours after it's published. To cross-post to Buffer, call list_buffer_channels first and pass bufferChannelIds and/or bufferChannelPosts (per-channel text and images). Tags you assign also decide which reserved queue times this note can take later (OR match; untagged notes only use open or untagged-only times). Very important: New line MUST be with double newlines (\\n\\n).",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -755,7 +821,7 @@
             "type": "string"
           },
           "imageUrl": {
-            "description": "Optional remote image URLs to attach to the note (same as CSV import image_url). WriteStack fetches each URL and stores the image. Max 5. Pass full https:// URLs. Invalid or unreachable URLs are skipped.",
+            "description": "Optional image or video URLs to attach to the note (same as CSV import image_url). WriteStack fetches each URL and stores the file; a video is recognised from the file itself. Max 5, and one video per note (videos up to 500 MB, images up to 25 MB). Pass full https:// URLs to the file itself, not to a page that shows it. For a file with no public URL (a local file, an attachment, a private Drive file), call create_note_media_upload first and pass the mediaUrl it returns. Links that cannot be used are listed in mediaNotAttached with the reason. A video goes to Substack when the writer schedules the note in WriteStack or clicks Sync there; other platforms post it straight from WriteStack.",
             "items": {
               "type": "string"
             },
@@ -871,6 +937,29 @@
             ],
             "type": "object"
           },
+          "mediaNotAttached": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url",
+                "reason",
+                "message"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
           "message": {
             "type": "string"
           },
@@ -885,6 +974,121 @@
           "noteId",
           "status",
           "autoRestackAfterHours",
+          "message"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create Note Media Upload"
+      },
+      "description": "Get an upload URL on writestack.io for a note video or image that has no public URL, such as a local file, an attachment you can read, or a private Google Drive file. Use it only when you can send the file's bytes yourself with an HTTP request (for example curl in a shell or code sandbox); if you cannot, ask the user for a public link to the file instead, or tell them to attach it in WriteStack. If the file already has a public URL, skip this tool and pass that URL in imageUrl. Pass the noteId (create the note first if needed), the file name, its exact contentType, and its exact size in bytes (videos up to 500 MB, images up to 10 MB). Within 2 hours, send the file in 4 MB parts (4194304 bytes, the last one shorter), IN ORDER, as HTTP PUTs of the raw bytes to uploadUrl?part=N with the Content-Type header set to contentType, waiting for each 2xx before the next. The response has a ready shell loop. Do not use multipart/form-data and do not base64-encode the body. An error response says what did not match (type, size, order, or an expired link); fix it or call this tool again. After the last part succeeds, pass mediaUrl to update_note (or create_note) in imageUrl. Uploading alone does not add the file to the note. A note takes one video.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "contentType": {
+            "description": "Exact MIME type of the file. Send the same value as the Content-Type header on every PUT.",
+            "enum": [
+              "video/mp4",
+              "video/quicktime",
+              "video/webm",
+              "image/png",
+              "image/jpeg",
+              "image/gif",
+              "image/webp"
+            ],
+            "type": "string"
+          },
+          "fileName": {
+            "description": "Original file name, e.g. clip.mp4.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "noteId": {
+            "description": "The note the file is for. Create the note first if needed.",
+            "type": "string"
+          },
+          "sizeBytes": {
+            "description": "Exact file size in bytes (for example from `wc -c < file` or `stat`). The upload must be exactly this size. Videos up to 500 MB, images up to 10 MB.",
+            "exclusiveMinimum": 0,
+            "maximum": 524288000,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "noteId",
+          "fileName",
+          "contentType",
+          "sizeBytes"
+        ],
+        "type": "object"
+      },
+      "name": "create_note_media_upload",
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          },
+          "headers": {
+            "additionalProperties": false,
+            "properties": {
+              "Content-Type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "Content-Type"
+            ],
+            "type": "object"
+          },
+          "maxBytes": {
+            "type": "number"
+          },
+          "mediaUrl": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "method": {
+            "const": "PUT",
+            "type": "string"
+          },
+          "noteId": {
+            "type": "string"
+          },
+          "partBytes": {
+            "type": "number"
+          },
+          "partCount": {
+            "type": "number"
+          },
+          "uploadUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "noteId",
+          "uploadUrl",
+          "partCount",
+          "partBytes",
+          "method",
+          "headers",
+          "command",
+          "mediaUrl",
+          "expiresAt",
+          "maxBytes",
           "message"
         ],
         "type": "object"
@@ -961,6 +1165,33 @@
         "destructiveHint": true,
         "openWorldHint": false,
         "readOnlyHint": false,
+        "title": "Delete Follow List"
+      },
+      "description": "Delete one of the user's lists from their WriteStack Follows page. The writers on it stay followed. Only lists the user owns can be deleted, and there is no undo. Only call this when the user asks.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "list": {
+            "description": "The list's id or exact name, from list_follow_lists.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "type": "object"
+      },
+      "name": "delete_follow_list",
+      "outputSchema": null
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
         "title": "Delete Skill"
       },
       "description": "Permanently delete one of the user's Coach skills. There is no undo. Only call this when they ask to delete that skill. It turns off in every chat, and any routine using it runs without it.",
@@ -1004,6 +1235,44 @@
         ],
         "type": "object"
       }
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Follow Creators"
+      },
+      "description": "Follow Substack writers in WriteStack so their notes show on the user's Follows page, optionally adding them to one of the user's lists. Follows are private to WriteStack: the user sees these writers' notes on their Follows page to reply to, and nothing changes on Substack (it does not follow or subscribe on Substack). Plans cap how many writers can be followed; each creator's result says followed, already_followed, not_found, limit_reached or failed. Only call this when the user asks to follow someone.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "creators": {
+            "description": "Up to 10 Substack writers. Each is a handle (@name or name), a profile link (https://substack.com/@name), a publication or post link, or a numeric Substack user id. A plain display name like \"Jane Doe\" does not work: ask the user for the handle or link.",
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          },
+          "list": {
+            "description": "Optional. Also add them to this list of the user's (id or exact name from list_follow_lists). To make a new list, use create_follow_list instead.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "creators"
+        ],
+        "type": "object"
+      },
+      "name": "follow_creators",
+      "outputSchema": null
     },
     {
       "annotations": {
@@ -1176,7 +1445,7 @@
         "readOnlyHint": true,
         "title": "Get Article"
       },
-      "description": "Get one WriteStack article by ID, including markdown body, publicationId, contentVersion, and Substack draft/schedule status. The markdown may include headings, bold/italic/strike/code, lists, blockquotes, :::pullquote, :::callout, :::paywall, :::audience sections, :::collapsed sections, and :::substack-embed lines. Keep :::substack-embed lines exactly as they are when you update the article. ALWAYS call this immediately before update_article and pass the returned contentVersion as baseVersion — the user may have edited the article in WriteStack since you last saw it.",
+      "description": "Get one WriteStack article by ID, including markdown body, publicationId, contentVersion, and Substack draft/schedule status. The markdown may include headings, bold/italic/strike/code, lists, blockquotes, :::pullquote, :::callout, :::paywall, :::audience sections, :::collapsed sections, and :::substack-embed lines. Keep :::substack-embed lines exactly as they are when you update the article. ALWAYS call this immediately before update_article and pass the returned contentVersion as baseVersion — the user may have edited the article in WriteStack since you last saw it. The body is the written text only. isRecording true means the article is a live, video or podcast; when hasRecordingTranscript is true, pass includeTranscript: true to also read what was said, one paragraph per speaker turn. Long transcripts come in parts: when transcriptNextOffset is not null, call again with transcriptOffset set to it. When isRecording is true and hasRecordingTranscript is false, the user has to open the article once in WriteStack so its transcript is copied.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -1184,6 +1453,16 @@
           "articleId": {
             "description": "WriteStack article ID",
             "type": "string"
+          },
+          "includeTranscript": {
+            "default": false,
+            "description": "Also return what was said in the article's live, video or podcast recording, when hasRecordingTranscript is true.",
+            "type": "boolean"
+          },
+          "transcriptOffset": {
+            "description": "Read the next part of the transcript: pass transcriptNextOffset from the previous call.",
+            "minimum": 0,
+            "type": "integer"
           }
         },
         "required": [
@@ -1204,6 +1483,9 @@
           },
           "contentVersion": {
             "type": "number"
+          },
+          "hasRecordingTranscript": {
+            "type": "boolean"
           },
           "id": {
             "type": "string"
@@ -1229,6 +1511,9 @@
               "type": "object"
             },
             "type": "array"
+          },
+          "isRecording": {
+            "type": "boolean"
           },
           "plannedForDate": {
             "type": [
@@ -1274,6 +1559,21 @@
           },
           "topic": {
             "type": "string"
+          },
+          "transcript": {
+            "type": "string"
+          },
+          "transcriptNextOffset": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "transcriptOffset": {
+            "type": "number"
+          },
+          "transcriptTotalChars": {
+            "type": "number"
           }
         },
         "required": [
@@ -2953,6 +3253,36 @@
         "destructiveHint": false,
         "openWorldHint": false,
         "readOnlyHint": true,
+        "title": "List Follow Lists"
+      },
+      "description": "List the user's lists on their WriteStack Follows page: groups of followed Substack writers they filter their Follows feed by. Returns each list's id, name, description, whether the user owns it (or subscribes to someone else's shared list, which only its owner can change), its share link and its creators.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "list_follow_lists",
+      "outputSchema": null
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Follows"
+      },
+      "description": "List the Substack writers the user follows in WriteStack, with each writer's Substack user id (authorId), name, handle, profile link and the user's lists they are on. Also returns how many follows their plan allows. Follows are private to WriteStack: the user sees these writers' notes on their Follows page to reply to, and nothing changes on Substack (it does not follow or subscribe on Substack).",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "list_follows",
+      "outputSchema": null
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
         "title": "List My Newsletters"
       },
       "description": "List the Substack newsletters this writer owns, each with publicationId, title and url. Call it when they name a newsletter, then pass that publicationId to list_my_posts or search_my_posts. These are their published newsletters; for WriteStack article drafts use list_article_newsletters.",
@@ -3766,7 +4096,7 @@
         "readOnlyHint": true,
         "title": "Search My Posts"
       },
-      "description": "Find this writer's published Substack posts by words in the title or subtitle. Also returns recent: the newest titles, subtitles and slugs, so you can judge a match by meaning when the words differ. Pass publicationId from list_my_newsletters when the post is on one newsletter. Do not put a newsletter name in query. Zero matches is a success with an empty posts list. hasRecordingTranscript is true when the post has a live, video or podcast recording whose transcript get_my_posts returns with includeTranscripts: true.",
+      "description": "Find any of this writer's articles by words in the title or subtitle: published, draft and scheduled, in one call. posts holds published Substack posts; recent holds the newest published titles, subtitles and slugs, so you can judge a match by meaning when the words differ. articles holds matches from WriteStack Articles, each with articleId and state (draft, scheduled, or published when the post is not in posts); recentArticles holds the newest draft and scheduled titles. Pick the match in this order: published, then draft, then scheduled. Read a post with get_my_posts and an article with get_article. Pass publicationId from list_my_newsletters when the article is on one newsletter. Do not put a newsletter name in query. Zero matches is a success with empty lists. hasRecordingTranscript is true when there is a live, video or podcast recording whose transcript you can read: get_my_posts with includeTranscripts: true, or get_article with includeTranscript: true. articlesNotSearched means drafts and scheduled posts could not be checked.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -3795,6 +4125,38 @@
         "type": "object"
       },
       "name": "search_my_posts",
+      "outputSchema": null
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Unfollow Creators"
+      },
+      "description": "Stop following Substack writers in WriteStack, so their notes leave the user's Follows page. Nothing changes on Substack. The writers stay on any of the user's lists until removed with update_follow_list. Use handles or authorIds from list_follows. Only call this when the user asks.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "creators": {
+            "description": "Up to 10 Substack writers. Each is a handle (@name or name), a profile link (https://substack.com/@name), a publication or post link, or a numeric Substack user id. A plain display name like \"Jane Doe\" does not work: ask the user for the handle or link.",
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "creators"
+        ],
+        "type": "object"
+      },
+      "name": "unfollow_creators",
       "outputSchema": null
     },
     {
@@ -3987,9 +4349,69 @@
         "destructiveHint": true,
         "openWorldHint": true,
         "readOnlyHint": false,
+        "title": "Update Follow List"
+      },
+      "description": "Change one of the user's lists on their WriteStack Follows page: rename it, change its description, add writers (following them if needed) or take writers off it. Only lists the user owns can be changed. Only call this when the user asks.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "addCreators": {
+            "description": "Optional. Up to 10 writers to add (handle, profile link, publication link or numeric Substack user id). Writers the user doesn't follow yet are followed too.",
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional new description. Pass null to clear it."
+          },
+          "list": {
+            "description": "The list's id or exact name, from list_follow_lists.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "description": "Optional new name.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "removeCreators": {
+            "$ref": "#/properties/addCreators",
+            "description": "Optional. Writers to take off the list (handle or authorId from list_follow_lists). They stay followed; use unfollow_creators to stop following them."
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "type": "object"
+      },
+      "name": "update_follow_list",
+      "outputSchema": null
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false,
         "title": "Update Note"
       },
-      "description": "Update an existing note's content, status, tags, auto-restack delay (autoRestackAfterHours), Buffer cross-post channels (bufferChannelIds), per-channel Buffer posts (bufferChannelPosts), or link preview (includePreviews). The content body must be in Markdown format. If the resulting content includes a link, ask the user if they'd like a link preview before calling this tool; pass includePreviews: true only if they confirm. Pass autoRestackAfterHours: null to disable auto-restack on a note that previously had it. To set Buffer channels, call list_buffer_channels first and pass bufferChannelIds (empty array clears them). To give a channel different text or images than the Substack note, pass bufferChannelPosts. Changing tags changes which reserved queue times the note can take if it is scheduled later. Overwrites the current value of each field you pass; this integration has no undo, so call get_note first and confirm with the user before replacing existing content.",
+      "description": "Update an existing note's content, status, tags, auto-restack delay (autoRestackAfterHours), Buffer cross-post channels (bufferChannelIds), per-channel Buffer posts (bufferChannelPosts), link preview (includePreviews), or add images or a video (imageUrl). The content body must be in Markdown format. If the resulting content includes a link, ask the user if they'd like a link preview before calling this tool; pass includePreviews: true only if they confirm. Pass autoRestackAfterHours: null to disable auto-restack on a note that previously had it. To set Buffer channels, call list_buffer_channels first and pass bufferChannelIds (empty array clears them). To give a channel different text or images than the Substack note, pass bufferChannelPosts. Changing tags changes which reserved queue times the note can take if it is scheduled later. Overwrites the current value of each field you pass; this integration has no undo, so call get_note first and confirm with the user before replacing existing content.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -4061,6 +4483,14 @@
             "description": "New note body JSON, as a tiptap JSON string. Not a must, recommended only for fixes where updating the content doesn't work. Read a few jsonBody examples of published notes first to get an idea of the format.",
             "type": "string"
           },
+          "imageUrl": {
+            "description": "Optional image or video URLs to ADD to the note's existing images and video (nothing is removed). Same rules as create_note imageUrl: full https:// URLs to the file itself, or the mediaUrl from create_note_media_upload; max 5 images and videos per note in total, one video per note. Links that cannot be used are listed in mediaNotAttached with the reason.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "type": "array"
+          },
           "includePreviews": {
             "description": "If the note's content contains a link (full https:// URL or bare domain like writestack.io), ask the user whether they want a rich link-preview card (image, title, description) attached before creating/updating the note - do not assume yes. If they confirm, pass includePreviews: true. Prefer writing links as full https:// URLs in the content so previews resolve reliably. Only one preview can be attached per note; if there are multiple links, the first link in the content is used.",
             "type": "boolean"
@@ -4095,6 +4525,12 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
         "properties": {
+          "attachments": {
+            "items": {
+              "$ref": "#/properties/bufferChannelPosts/items/properties/attachments/items"
+            },
+            "type": "array"
+          },
           "bufferChannelIds": {
             "items": {
               "type": "string"
@@ -4160,6 +4596,29 @@
               "added"
             ],
             "type": "object"
+          },
+          "mediaNotAttached": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url",
+                "reason",
+                "message"
+              ],
+              "type": "object"
+            },
+            "type": "array"
           },
           "message": {
             "type": "string"

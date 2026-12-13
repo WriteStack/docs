@@ -13,7 +13,7 @@ description: "Create Note. Create a new note draft or ready note."
 
 The description the MCP server sends to the model, word for word. Its rules apply to every call.
 
-> Create a new note draft or ready note. The content body must be in Markdown format. When generating new note content (not when the user already provided the full body), call get_writing_style first unless they pasted complete style instructions. If the content includes a link (https:// URL or bare domain like example.com), ask the user if they'd like a link preview before calling this tool; pass includePreviews: true only if they confirm. Prefer full https:// URLs in the content. To attach images, pass imageUrl as an array of remote image URLs (max 5) — WriteStack fetches and stores them like CSV import. You can also enable auto-restack by passing autoRestackAfterHours (1–2160 hours) — the note will automatically be restacked that many hours after it's published. To cross-post to Buffer, call list_buffer_channels first and pass bufferChannelIds and/or bufferChannelPosts (per-channel text and images). Tags you assign also decide which reserved queue times this note can take later (OR match; untagged notes only use open or untagged-only times). Very important: New line MUST be with double newlines (\\n\\n).
+> Create a new note draft or ready note. The content body must be in Markdown format. When generating new note content (not when the user already provided the full body), call get_writing_style first unless they pasted complete style instructions. If the content includes a link (https:// URL or bare domain like example.com), ask the user if they'd like a link preview before calling this tool; pass includePreviews: true only if they confirm. Prefer full https:// URLs in the content. To attach images or a video, pass imageUrl as an array of URLs (max 5, one video) — WriteStack fetches and stores them like CSV import. For a file with no public URL, call create_note_media_upload first. You can also enable auto-restack by passing autoRestackAfterHours (1–2160 hours) — the note will automatically be restacked that many hours after it's published. To cross-post to Buffer, call list_buffer_channels first and pass bufferChannelIds and/or bufferChannelPosts (per-channel text and images). Tags you assign also decide which reserved queue times this note can take later (OR match; untagged notes only use open or untagged-only times). Very important: New line MUST be with double newlines (\\n\\n).
 
 ## Arguments
 
@@ -28,7 +28,7 @@ The description the MCP server sends to the model, word for word. Its rules appl
 | `bufferChannelPosts[].includePreviews` | `boolean` | No | If true, attach a rich link-preview card from the first URL in this channel's body. Max 1 preview per channel. |
 | `bufferChannelPosts[].reset` | `boolean` | No | If true, delete this channel's custom post so it falls back to the Substack note. The channel stays selected. |
 | `content` | `string` | Yes | The note body text |
-| `imageUrl` | `string[]` | No | Optional remote image URLs to attach to the note (same as CSV import image_url). WriteStack fetches each URL and stores the image. Max 5. Pass full https:// URLs. Invalid or unreachable URLs are skipped. Max items 5. |
+| `imageUrl` | `string[]` | No | Optional image or video URLs to attach to the note (same as CSV import image_url). WriteStack fetches each URL and stores the file; a video is recognised from the file itself. Max 5, and one video per note (videos up to 500 MB, images up to 25 MB). Pass full https:// URLs to the file itself, not to a page that shows it. For a file with no public URL (a local file, an attachment, a private Drive file), call create_note_media_upload first and pass the mediaUrl it returns. Links that cannot be used are listed in mediaNotAttached with the reason. A video goes to Substack when the writer schedules the note in WriteStack or clicks Sync there; other platforms post it straight from WriteStack. Max items 5. |
 | `includePreviews` | `boolean` | No | If the note's content contains a link (full https:// URL or bare domain like writestack.io), ask the user whether they want a rich link-preview card (image, title, description) attached before creating/updating the note - do not assume yes. If they confirm, pass includePreviews: true. Prefer writing links as full https:// URLs in the content so previews resolve reliably. Only one preview can be attached per note; if there are multiple links, the first link in the content is used. |
 | `status` | `string` | No | Note status One of: `"draft"`, `"ready"`. Default `"draft"`. |
 | `tags` | `string[]` | No | Category/tag names to assign. Tags also decide which reserved queue times this note can take: a note matches a reserved slot if it shares ANY of the slot's tags. Untagged notes only use open or untagged-only times. Call list_tags first to show available names. |
@@ -71,6 +71,10 @@ The result has `structuredContent` that matches this schema. The same data is al
 | `linkPreview.added` | `boolean` | Yes |  |
 | `linkPreview.reason` | `string` | No |  |
 | `linkPreview.url` | `string` | No |  |
+| `mediaNotAttached` | `object[]` | No |  |
+| `mediaNotAttached[].message` | `string` | Yes |  |
+| `mediaNotAttached[].reason` | `string` | Yes |  |
+| `mediaNotAttached[].url` | `string` | Yes |  |
 | `message` | `string` | Yes |  |
 | `noteId` | `string` | Yes |  |
 | `status` | `string` | Yes |  |
