@@ -31,7 +31,7 @@ export async function GET() {
   const body = [
     '# WriteStack',
     '',
-    '> WriteStack is a Substack growth platform. Writers draft and schedule Substack Notes in their own voice, sync them to Substack through the WriteStack browser extension, write articles, get help from an AI Coach, and see which Notes brought subscribers.',
+    '> WriteStack is a Substack growth platform. Writers draft and schedule Substack Notes in their own voice, sync them to Substack through the WriteStack browser extension, write articles, get help from Coach Quill, an AI writing coach, and see which Notes brought subscribers.',
     '',
     'How to use these docs:',
     '',

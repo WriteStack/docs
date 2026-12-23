@@ -23,7 +23,7 @@ export const tracks = [
   {
     slug: 'using',
     title: 'Using WriteStack',
-    description: 'Schedule Notes, sync to Substack, write articles, work with the Coach, and read your analytics.',
+    description: 'Schedule Notes, sync to Substack, write articles, work with Coach Quill, and read your analytics.',
   },
   {
     slug: 'account',

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: '%s | WriteStack Docs',
   },
   description:
-    'How WriteStack works: schedule Substack Notes, sync them to Substack, use the Coach, read your analytics, manage billing, and connect AI agents over MCP.',
+    'How WriteStack works: schedule Substack Notes, sync them to Substack, use Coach Quill, read your analytics, manage billing, and connect AI agents over MCP.',
   alternates: {
     types: {
       'text/plain': '/llms.txt',
