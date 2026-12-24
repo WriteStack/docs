@@ -1,6 +1,6 @@
 ---
 title: Push an article to Substack
-description: How a WriteStack article becomes a Substack draft, how edits are pushed on their own, how to pull, schedule, unschedule, resolve a conflict, delete or disconnect, what the browser extension needs, and what each status and error means.
+description: How a WriteStack article becomes a Substack draft, which edits are sent on their own and which wait for Update Substack, how to pull, schedule, unschedule, resolve a conflict, delete or disconnect, what the browser extension needs, and what each status and error means.
 ---
 
 Pushing sends a WriteStack article to Substack as a **draft**. It never publishes. After the first push, your edits go to the same draft on their own. To publish, schedule the article or publish it on Substack.
@@ -20,7 +20,7 @@ Editing Post settings, **Generate with AI** and **Disconnect from Substack** don
 1. Open the article on the **Articles** page.
 2. Click **Push to Substack** at the top of the editor.
 
-The first push creates the Substack draft. After that the button reads **Update Substack**, and **Open in Substack** opens the draft.
+The first push creates the Substack draft. After that your edits are sent on their own and the button goes away. It comes back as **Update Substack** only when you have to press it. See [Edits are pushed on their own](#edits-are-pushed-on-their-own). **Open in Substack** opens the draft.
 
 You can also push from an article's card or list row (**Push to Substack** or **Update on Substack**), or select several articles and push them together. Pushing several runs one at a time.
 
@@ -39,23 +39,31 @@ A push replaces the title, subtitle, body and settings of the Substack draft wit
 
 ## Edits are pushed on their own
 
-Once an article is on Substack, your edits are pushed about 3 seconds after you stop typing. No button needed.
+Once an article is on Substack, your edits are sent right after WriteStack saves them, about 3 seconds after you stop typing. No button needed. This includes a post scheduled for later, until its scheduled time.
 
-This stops when the article is:
+If you close the article before an edit was sent, it is sent the next time you open the article.
 
-- scheduled or published on Substack (click **Update Substack** or **Schedule** again to send edits),
-- in conflict or blocked,
-- a video or podcast post.
+Edits wait for your click when the article is:
 
-The status next to the save state tells you where things are:
+- published on Substack,
+- a video or podcast post,
+- scheduled, and its scheduled time has passed,
+- in conflict or blocked.
 
-| Status | Meaning |
-| --- | --- |
-| **Not on Substack** | Not pushed yet. |
-| **Updating Substack…** | A push is running. It says when images and audio are uploading. |
-| **Up to date** | Substack has your latest version. |
-| **Changes not on Substack** | You have edits Substack doesn't have yet. |
-| **Needs attention** | A conflict, or the extension is blocked. Open **Settings → Publishing**. |
+Then the top right of the editor reads **Changes not on Substack**, a bar under the header says why, and a button appears next to the status. Click it to send your edits. When there is no button, there is nothing for you to do.
+
+The status in the top right of the editor tells you where things are:
+
+| Status | Meaning | What you do |
+| --- | --- | --- |
+| **Not on Substack** | Not pushed yet. | Click **Push to Substack**. |
+| **Updating Substack…** | An update is running. It says when images and audio are uploading. | Nothing. |
+| **Updating Substack soon** | You have edits that are about to be sent. | Nothing. |
+| **Up to date on Substack** | Substack has your latest version. | Nothing. |
+| **Changes not on Substack** | Substack doesn't have your latest edits and they won't be sent on their own. The bar under the header says why. | Click the button next to it: **Update Substack**, **Choose version** or **Try again**. |
+| **Couldn't update Substack** | The last update failed. Your changes are saved in WriteStack. | The bar under the header says what to do. Then click **Try again**. |
+
+The same notice shows in **Settings → Publishing**.
 
 ## Pull from Substack
 
@@ -72,7 +80,9 @@ The article must be pushed once first.
 
 You can also schedule from **Get ready**, the first view of Post settings: open the **When** row, pick the time, and click the **Schedule** button at the bottom. See [Get ready](/docs/using/articles/post-settings#schedule-from-get-ready).
 
-Scheduling always pushes your latest edits too. Once scheduled, the card shows "Scheduled on Substack for" the date, and an **Unschedule** button.
+Scheduling always pushes your latest edits too. Once scheduled, the card shows "Scheduled on Substack for" the date, and an **Unschedule** button. Edits you make after scheduling are sent on their own until the scheduled time.
+
+{/* TODO(orel): A change to the post audience made after scheduling reaches the draft, but the scheduled post keeps the audience it was scheduled with until that fix ships. Confirm before documenting audience changes here. */}
 
 - The timezone is only used for this post. Your account timezone stays the same.
 - Changing the timezone keeps the same clock time. 6 PM stays 6 PM in the new timezone, so the post goes out at a different moment.
@@ -99,7 +109,7 @@ A conflict means the Substack draft was edited after your last push. WriteStack 
 | **Keep Substack version** | Pulls the Substack draft into WriteStack. Your WriteStack title, subtitle and body are replaced. |
 | **Use WriteStack version** | Pushes your WriteStack version over the Substack draft. |
 
-Edits aren't pushed on their own until you pick one.
+Edits aren't pushed on their own until you pick one. If you close the dialog, the editor reads **Changes not on Substack** with a **Choose version** button that opens it again.
 
 {/* TODO(orel): The dialog says "Use WriteStack version" keeps "Substack-only blocks". The code suggests only blocks already pulled into WriteStack survive; blocks added on Substack after the last pull would be overwritten. Confirm before documenting either way. */}
 
@@ -107,11 +117,13 @@ Edits aren't pushed on their own until you pick one.
 
 A post that is a video or podcast on Substack can be edited in WriteStack. **Update Substack** sends the text and post settings, and the recording, its thumbnail and its details stay as they are on Substack. **Schedule**, **Pull** and **Unschedule** work too.
 
-Edits to these posts are not sent on their own: press **Update Substack** when you're ready. If Substack changes anything about the recording after an update, WriteStack tells you to check the video on Substack.
+Edits to these posts are not sent on their own. The editor reads **Changes not on Substack** until you press **Update Substack**. If Substack changes anything about the recording after an update, WriteStack tells you to check the video on Substack.
 
 ## When the post is published
 
-WriteStack notices when a post goes live on Substack. The article shows **Published** with the date, and edits are no longer pushed on their own. A published article stays on its date in the calendar.
+WriteStack notices when a post goes live on Substack. The article shows **Published** with the date, and edits are no longer pushed on their own. After an edit, the editor reads **Changes not on Substack** until you press **Update Substack**. A published article stays on its date in the calendar.
+
+{/* TODO(orel): Confirm on a real post what Update Substack does to a post that is already live (does the public post change right away, or only Substack's editor copy?) and say it here. */}
 
 ## Delete or disconnect
 
@@ -149,7 +161,11 @@ An agent can read the status with [`get_article_substack_status`](/docs/build/mc
 | "Log into Substack in Chrome, then sync again." | Log into Substack in the same browser, then click **Log into Substack** or push again. |
 | "Grant the extension access to your custom domain, then sync again." | Your newsletter uses a custom domain. In **Settings → Publishing**, click **Grant access**, accept the browser prompt, then push again. |
 | "This draft was edited on Substack. Open it to resolve." | [Resolve the conflict](#resolve-a-conflict). |
-| "Your newsletter requires a section. Open the draft on Substack, pick one under Post settings, then update again." | Pick a **Section** in [Post settings](/docs/using/articles/post-settings#audience), or on Substack. |
+| "Your newsletter requires a section. Open the draft on Substack, pick one under Post settings, then press Try again." | Pick a **Section** in [Post settings](/docs/using/articles/post-settings#audience), or on Substack, then click **Try again**. |
+| "Your changes are not on Substack." with **Update Substack** | The post is published, a video or podcast post, or past its scheduled time. Click **Update Substack**. |
+| "Couldn't update Substack. Something went wrong while sending this post to Substack." | Your changes are saved in WriteStack. Refresh the page, then click **Try again**. |
+| "Add a title to send your changes to Substack" | Give the post a title. The edits are sent on their own after that. |
+| "Your latest changes aren't saved, so they are not on Substack" | Click **Retry** next to "Couldn't save". If the article changed elsewhere, pick **Reload** or **Keep mine** first. |
 | "N image(s) could not be uploaded to Substack." | Push again. If it keeps failing, replace the image. |
 | "Update the WriteStack extension to send audio to Substack." | Update the extension to 1.5.35 or newer, then push again. |
 | "That time has already passed. Pick a later time." | Pick a time in the future. |
