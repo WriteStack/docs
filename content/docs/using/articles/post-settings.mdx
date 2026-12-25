@@ -1,6 +1,6 @@
 ---
 title: Post settings
-description: Every setting in an article's Post settings (the Get ready list, AI fill, thumbnail, audience, comments, tags, section, SEO title and description, URL slug, social title), what it sends to Substack, and its default.
+description: Every setting in an article's Post settings (the Get ready list, AI fill, thumbnail, who can read and comment, free preview, title test, tags, section, SEO title and description, URL slug, social title), what it sends to Substack, and its default.
 ---
 
 **Post settings** holds the Substack settings for one article: its thumbnail, who can read it, tags, section and how it looks in search and when shared. It opens on **Get ready**, one list of everything the post needs, where AI can fill the empty settings for you. Changes save on their own and go to Substack with the next push.
@@ -21,10 +21,11 @@ description: Every setting in an article's Post settings (the Get ready list, AI
 
 | Row | What it holds | Same controls as |
 | --- | --- | --- |
-| **Readers** | Audience and comments | **Audience** |
+| **Readers** | Who can read the post, the free preview and who can comment | **Audience** |
 | **Thumbnail** | The cover image | **Media** |
 | **Search text** | SEO title, SEO description, URL slug and social title | **Discovery** |
 | **Tags and section** | Tags and section. Shows as **Tags** or **Section** if your newsletter has only one of them, and is hidden if it has neither. | **Audience** |
+| **Title test** | A Substack title test, or **Off**. Hidden once the post is published. | **Publishing** |
 | **When** | The publish date, time and timezone | **Publishing** |
 
 Each row shows its value and a state. Click a row to open its controls.
@@ -39,16 +40,17 @@ Each row shows its value and a state. Click a row to open its controls.
 | **Working** | AI is filling it. |
 | **Didn't work** | AI couldn't fill it. Click **Try again**. |
 
-Two things stop a post from being scheduled:
+Three things stop a post from being scheduled:
 
 - **When** has no publish time, or the time has passed.
-- The article has a paywall line but **Audience** is **Everyone**. See [Paywall line and audience](#paywall-line-and-audience).
+- The article has a paywall line but the post is open to **Everyone**. See [Paywall line and audience](#paywall-line-and-audience).
+- **Run a title test** is on but the test isn't finished. See [Title test](#title-test).
 
 ### Schedule from Get ready
 
 The line at the bottom says what's left, for example "One thing left: pick a publish time." or "Everything is set.".
 
-- When something is missing, the button reads **Pick a time** or **Choose readers**. Click it to open that row.
+- When something is missing, the button reads **Pick a time**, **Choose readers** or **Finish the title test**. Click it to open that row.
 - When nothing is missing, it reads **Schedule** and how long until the post goes out, like **Schedule in 3 hours**. It works like **Schedule** in **Publishing**. See [Schedule on Substack](/docs/using/articles/substack-sync#schedule-on-substack).
 
 ### Let AI fill the empty settings
@@ -75,8 +77,8 @@ When the thumbnail, search text, tags or section are empty, **Get ready** offers
 
 A paywall line in the article body only works when the post isn't open to everyone. Post settings keeps the two in step:
 
-- A line under **Audience** says who reads what, for example "Paid subscribers read everything. Everyone else stops at the paywall line in your article."
-- Choosing **Everyone** while the article has a paywall line removes the line from the article. Click **Put it back** to bring back the line and the audience you had.
+- A line under **Who can see your full post** says who reads what, for example "Paid subscribers read everything. Everyone else stops at the paywall line in your article."
+- Choosing **Everyone** or **Free subscribers only** while the article has a paywall line removes the line from the article. Click **Put it back** to bring back the line and the audience you had.
 - If the article already has a paywall line and **Everyone**, **Readers** shows **Needs you**: "This post has a paywall line but is open to everyone." Click **Make it paid** or **Remove the line**.
 - Removing the paywall line in the editor doesn't change the audience.
 
@@ -90,27 +92,63 @@ If the thumbnail can't be uploaded, WriteStack uses the first image in the artic
 
 ## Audience
 
-| Setting | Options | Default |
+**Audience** has the same choices, with the same names, as Substack's own publish settings.
+
+| Setting | What it holds | Default |
 | --- | --- | --- |
-| **Audience** | **Everyone**, **Subscribers only**, **Paid only**, **Founding** | **Everyone** |
-| **Comments** | **Everyone**, **Subscribers**, **None** | **Everyone** |
+| **Who can see your full post** | Who can read the whole post. See [Who can see your full post](#who-can-see-your-full-post). | **Everyone** |
+| **Send free preview** | Only for a paid or founding post with a paywall line. See [Send free preview](#send-free-preview). | On |
+| **Who can comment** | See [Who can comment](#who-can-comment). | **Everyone**, or the paid choice on a paid or founding post |
 | **Tags** | Your newsletter's Substack tags | None |
 | **Section** | **Newsletter default**, or one of your newsletter's sections | **Newsletter default** |
 
-- **Subscribers only** is a freewall: free and paid subscribers can read it, everyone else can't.
-- **Paid only** and **Founding** lock the post for paid or founding members.
+### Who can see your full post
+
+| Choice | Who can read it |
+| --- | --- |
+| **Everyone** | "Anyone who visits" |
+| **Free and paid subscribers** | "Anyone who is subscribed to you, free or paid". This is a freewall. |
+| **Paid subscribers only** | "Anyone who has a paid subscription to you" |
+| **Founding members only** | "Anyone who has a founding membership" |
+| **Free subscribers only** | "Emailed to free subscribers only. Paid subscribers won't get it." |
+
+- **Founding members only** and **Free subscribers only** are under **More options**.
+- A **Free subscribers only** post has no comments. Choosing it removes the article's paywall line. See [Paywall line and audience](#paywall-line-and-audience).
 - To lock only part of a post, use a paywall or an audience-specific section in the body. See [Formatting](/docs/using/articles/create#formatting).
+
+{/* TODO(orel): "Paid subscribers only" and "Founding members only" were read on a newsletter with paid plans. Confirm what Substack does with them on a newsletter that has no paid plans. */}
+
+### Send free preview
+
+A paid or founding post with a paywall line can email the part above the line to the subscribers who can't read the rest.
+
+- On a **Paid subscribers only** post the box reads **Free subscribers**. On a **Founding members only** post it reads **Free and non-founding subscribers**.
+- The box is ticked unless you untick it. Scheduling the post sends your choice to Substack.
+- Without a paywall line there is nothing to preview. Add the line in the article first.
+- **Readers** in **Get ready** shows **Free preview** when one will go out.
+
+{/* TODO(orel): Confirm on a real scheduled paid post that free subscribers get the preview email when the box is ticked and don't when it's not. */}
+
+### Who can comment
+
+| Choice | Who can comment |
+| --- | --- |
+| **Everyone** | "Anyone who can read this post". Not offered on a paid or founding post. |
+| **Free and paid subscribers** | "Anyone who is subscribed to you, free or paid" |
+| **Paid subscribers only** | "Anyone who has a paid subscription to you". On a founding post it reads **Founding members only**. |
+| **No one (disable comments)** | "Comments are turned off for this post" |
 
 ### Who gets the email
 
 When the post is scheduled, Substack emails it to:
 
-| Audience | Email goes to |
+| Who can see your full post | Email goes to |
 | --- | --- |
 | **Everyone** | Everyone |
-| **Subscribers only** | Everyone. A freewall post still emails every subscriber. |
-| **Paid only** | Paid subscribers |
-| **Founding** | Founding members |
+| **Free and paid subscribers** | Everyone. A freewall post still emails every subscriber. |
+| **Paid subscribers only** | Paid subscribers, and the free preview to free subscribers if it's on |
+| **Founding members only** | Founding members, and the free preview to everyone else if it's on |
+| **Free subscribers only** | Free subscribers |
 
 There's no setting to turn the email off.
 
@@ -137,6 +175,33 @@ There's no setting to turn the email off.
 - On push, the slug is made lowercase, words are joined with hyphens, small words like "the" are dropped, and it's cut to 80 characters.
 - If another post on your newsletter already uses the slug, the draft keeps its current slug and you get a warning.
 
+## Title test
+
+A title test is Substack's **Run a title test**: "Test different post titles and automatically publish the winner." When the post goes out, part of your list gets it under different titles. After the test, the title opened most goes to everyone else.
+
+1. Open **Publishing**, or the **Title test** row in **Get ready**.
+2. Turn on **Run a title test**.
+3. Fill **Test title 2**. Your article's own title is always the first title in the test. Change it in the article.
+4. Click **Add another title** for a third or fourth title. Remove one with its X.
+5. Pick the **Test size** and **Test duration**.
+6. Schedule the post as usual. The test is saved on Substack with that push.
+
+| Setting | Options | Default |
+| --- | --- | --- |
+| Titles | Your title and 1 to 3 test titles, up to 255 characters each | One empty test title |
+| **Include subtitles** | Each title goes out with its own subtitle. The article needs a subtitle too. | Off |
+| **Test size** | 5%, 10%, 20%, 30%, 40% or 50% of recipients | 50% |
+| **Test duration** | 30 minutes, 1 hour, 2 hours, 3 hours or 6 hours | 1 hour |
+
+- Substack runs title tests only for newsletters with at least 200 subscribers.
+- A test runs when a post first goes out, so a published post has no **Title test**.
+- While the test is on but not finished, for example a test title is empty, the post can't be scheduled. Finish it or turn it off.
+- Turning the test off removes it on Substack with the next push. A test you set up on Substack itself is left alone.
+- **Write test titles with Coach Quill** closes Post settings and asks [Coach Quill](/docs/using/articles/quill) for two test titles. They show as an edit card you accept or skip.
+- It needs the [browser extension](/docs/using/setup/browser-extension) version 1.5.35 or newer.
+
+{/* TODO(orel): Confirm on a real scheduled post that a test saved from WriteStack runs when the post goes out, and that the winner is picked by opens. */}
+
 ## What's kept from Substack
 
 A push doesn't change the bylines, paywall type or post type already set on the Substack draft. Change those on Substack.
@@ -150,5 +215,8 @@ A push doesn't change the bylines, paywall type or post type already set on the 
 | "Add a slug before pushing to Substack." | The article has no title, SEO title or slug. Add one. |
 | "Tags could not be updated on Substack." | Update the [browser extension](/docs/using/setup/browser-extension) to 1.5.35 or newer, then push again. |
 | "Thumbnail could not be uploaded to Substack." | Pick another image, or set the cover on Substack. |
+| "Substack runs title tests only for newsletters with at least 200 subscribers, so this post will go out with its own title." | Your newsletter is too small for a title test. The post is pushed without one. |
+| "The title test couldn't be saved on Substack. Update Substack again to retry." | The rest of the push went through. Click **Update Substack** again. |
+| "Update the WriteStack extension to send the title test to Substack." | Update the [browser extension](/docs/using/setup/browser-extension) to 1.5.35 or newer, then push again. |
 | "Write the article first, so there is something to read." | **Prepare my article for release** needs a body. Write the article first. |
 | "Couldn't write the search text.", "Couldn't pick tags. Try again." or "Couldn't make a thumbnail. Try again." | Click **Try again** on that row, or fill it yourself. |

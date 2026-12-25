@@ -3777,7 +3777,7 @@
     {
       "annotations": {
         "destructiveHint": true,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Schedule Notes"
       },
@@ -3916,7 +3916,7 @@
     {
       "annotations": {
         "destructiveHint": true,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Schedule Notes With Custom Dates"
       },
@@ -4225,7 +4225,7 @@
         "readOnlyHint": false,
         "title": "Update Article"
       },
-      "description": "Update an article's title, subtitle, markdown body, imageUrl (remote images fetched to S3 and appended), or Substack settings (audience, comments, SEO, slug, social title, publishAt). This saves locally only — it does not push to Substack. Pass baseVersion from get_article; a version conflict means you must re-read the article. Images in bodyMarkdown are fetched to S3. Body markdown supports the same Substack-safe formats as create_article (headings, bold/italic/strike/code, lists, quotes, pullquotes, callouts, subscribe and share blocks, audience-specific sections, paywall, links, images). BEFORE calling this tool, you MUST call get_article for the same articleId and base the update on that fresh copy — the user may have edited the article in WriteStack. Never update from a stale draft you wrote earlier in the conversation. Replaces the article's current content and settings with the values you pass; there is no undo through this integration.",
+      "description": "Update an article's title, subtitle, markdown body, imageUrl (remote images fetched to S3 and appended), or Substack settings (audience, comments, free preview, title test, SEO, slug, social title, publishAt). This saves locally only — it does not push to Substack. Pass baseVersion from get_article; a version conflict means you must re-read the article. Images in bodyMarkdown are fetched to S3. Body markdown supports the same Substack-safe formats as create_article (headings, bold/italic/strike/code, lists, quotes, pullquotes, callouts, subscribe and share blocks, audience-specific sections, paywall, links, images). BEFORE calling this tool, you MUST call get_article for the same articleId and base the update on that fresh copy — the user may have edited the article in WriteStack. Never update from a stale draft you wrote earlier in the conversation. Replaces the article's current content and settings with the values you pass; there is no undo through this integration.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -4234,6 +4234,7 @@
             "type": "string"
           },
           "audience": {
+            "description": "Who can read the whole post: everyone (Everyone), only_subscribers (Free and paid subscribers), only_paid (Paid subscribers only), founding (Founding members only), only_free (Free subscribers only).",
             "type": "string"
           },
           "baseVersion": {
@@ -4245,6 +4246,7 @@
             "type": "string"
           },
           "commentPermissions": {
+            "description": "Who can comment: everyone (Everyone), subscribers (Free and paid subscribers), only_paid (Paid subscribers only), none (No one (disable comments)). A paid or founding post has no everyone.",
             "type": "string"
           },
           "imageUrl": {
@@ -4260,6 +4262,10 @@
               "string",
               "null"
             ]
+          },
+          "sendFreePreview": {
+            "description": "Only for an only_paid or founding post with a paywall in the body: email the part above the paywall to the subscribers who can't read the rest. On unless set to false.",
+            "type": "boolean"
           },
           "seoDescription": {
             "type": [
@@ -4293,6 +4299,55 @@
           },
           "title": {
             "type": "string"
+          },
+          "titleTest": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "durationMinutes": {
+                    "description": "Minutes before Substack picks the winner: 30, 60, 120, 180, 360. Default 60.",
+                    "type": "integer"
+                  },
+                  "sizePercent": {
+                    "description": "Share of recipients who get a test email: 5, 10, 20, 30, 40, 50. Default 50.",
+                    "type": "integer"
+                  },
+                  "titles": {
+                    "description": "The test titles. The article's own title is always the first title in the test, so leave it out.",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "subtitle": {
+                          "description": "Give one for every test title to test subtitles too, or for none. The article then needs a subtitle of its own.",
+                          "maxLength": 255,
+                          "type": "string"
+                        },
+                        "title": {
+                          "maxLength": 255,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "title"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 3,
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "titles"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Substack's title test: when the post goes out, part of the list gets it under different titles, and the title opened most goes to everyone else. null removes the test. It only runs before the post is published, on newsletters with at least 200 subscribers."
           }
         },
         "required": [
